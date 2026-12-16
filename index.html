@@ -7,12 +7,17 @@
     <meta name="description" content="Happy Chocolate sells chocolate bars for gifts, sharing and keeping to yourself. Pick your bars and order on WhatsApp.">
     <meta property="og:title" content="Happy Chocolate">
     <meta property="og:description" content="Pick your bars and order on WhatsApp.">
-    <meta name="theme-color" content="#ffb3cb">
+    <meta name="theme-color" content="#ff5c8d">
     <link rel="icon" href="images/favicon.svg">
     <link rel="stylesheet" href="style.css">
   </head>
 
   <body>
+    <!-- ========== Announcement strip ========== -->
+    <div class="strip">
+      <p>Pick your bars, send one WhatsApp message, done. <a href="#order">See how it works</a></p>
+    </div>
+
     <!-- ========== Header ========== -->
     <header>
       <div class="wrap">
@@ -28,12 +33,16 @@
 
     <main id="top">
       <!-- ========== Hero: headline + snappable chocolate bar ========== -->
-      <div class="hero">
+      <div class="hero stitched">
         <div class="wrap">
-          <div>
+          <div class="hero-text">
+            <p class="eyebrow">Chocolate bars · Ordered on WhatsApp</p>
             <h1>Go on, have a piece.</h1>
             <p>Chocolate bars for gifts, for sharing, and for the drawer nobody else knows about.</p>
-            <a class="btn" href="#shop">Choose your chocolate</a>
+            <div class="actions">
+              <a class="btn" href="#shop">Choose your chocolate</a>
+              <a class="btn btn-line" href="#order">How to order</a>
+            </div>
           </div>
 
           <div class="bar" role="group" aria-label="A chocolate bar. Press a piece to snap it off.">
@@ -46,10 +55,25 @@
         </div>
       </div>
 
+      <!-- ========== Featured bar ========== -->
+      <section class="feature">
+        <div class="wrap">
+          <h2 class="ruled">Our crunchiest bar</h2>
+          <div class="feature-body">
+            <img src="images/hazelnut.svg" alt="Hazelnut Crunch chocolate bar" width="400" height="400">
+            <div>
+              <h3>Hazelnut Crunch</h3>
+              <p>Milk chocolate with roasted hazelnuts in every piece. Easy to share, and hard to stop at one row.</p>
+              <button class="btn" type="button" data-add="hazelnut">Add to cart</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- ========== Shop: product cards are added by script.js ========== -->
       <section id="shop">
         <div class="wrap">
-          <h2>Pick your bars</h2>
+          <h2 class="ruled">Pick your bars</h2>
           <p class="lead">Add what you like to your cart, then send the order to us on WhatsApp.</p>
           <div class="grid" id="grid"></div>
           <noscript>
@@ -58,8 +82,24 @@
         </div>
       </section>
 
+      <!-- ========== Split tiles ========== -->
+      <div class="tiles">
+        <div class="tile tile-cocoa">
+          <p class="eyebrow">Gifts and events</p>
+          <h2>Chocolate for a crowd</h2>
+          <p>Birthdays, office treats, wedding favours. Send us your date, quantity and budget, and we will tell you what we can do.</p>
+          <a class="btn" id="eventChat" href="#" target="_blank" rel="noopener">Message us</a>
+        </div>
+        <div class="tile tile-pink">
+          <p class="eyebrow">Keep it happy</p>
+          <h2>Cool, dry and dark</h2>
+          <p>That is how chocolate likes to be kept. Hot room? Use an airtight box in the fridge and let it warm up before opening.</p>
+          <a class="btn" href="#faq">More tips</a>
+        </div>
+      </div>
+
       <!-- ========== How to order ========== -->
-      <section class="order" id="order">
+      <section class="order stitched" id="order">
         <div class="wrap">
           <h2>Ordering takes one message</h2>
           <ol>
