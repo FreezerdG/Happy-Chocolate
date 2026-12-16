@@ -111,6 +111,18 @@ $("checkout").onsubmit = e => {
     "Total: " + money(sumAll()), "Name: " + $("name").value.trim(), $("method").value].join("\n");
   window.open(wa(text), "_blank", "noopener");
 };
+/* "Add to cart" buttons outside the product grid (e.g. the featured bar) */
+document.querySelectorAll("[data-add]").forEach(b => {
+  const p = PRODUCTS.find(x => x.id === b.dataset.add); if (!p) return;
+  let t;
+  b.setAttribute("aria-label", "Add " + p.name + " to cart");
+  b.onclick = () => {
+    change(p.id, 1); $("status").textContent = p.name + " added to cart";
+    b.textContent = "Added"; clearTimeout(t); t = setTimeout(() => b.textContent = "Add to cart", 1200);
+  };
+});
+
 $("chat").href = wa("Hi Happy Chocolate, I have a question.");
+$("eventChat").href = wa("Hi Happy Chocolate, I would like to ask about an event or gift order.");
 $("year").textContent = new Date().getFullYear();
 render();
