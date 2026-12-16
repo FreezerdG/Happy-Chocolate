@@ -1,107 +1,163 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Happy Chocolate | Chocolate bars, ordered on WhatsApp</title>
-<meta name="description" content="Happy Chocolate sells chocolate bars for gifts, sharing and keeping to yourself. Pick your bars and order on WhatsApp.">
-<meta property="og:title" content="Happy Chocolate">
-<meta property="og:description" content="Pick your bars and order on WhatsApp.">
-<meta name="theme-color" content="#ffb3cb">
-<link rel="icon" href="images/favicon.svg">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Happy Chocolate | Chocolate bars, ordered on WhatsApp</title>
+    <meta name="description" content="Happy Chocolate sells chocolate bars for gifts, sharing and keeping to yourself. Pick your bars and order on WhatsApp.">
+    <meta property="og:title" content="Happy Chocolate">
+    <meta property="og:description" content="Pick your bars and order on WhatsApp.">
+    <meta name="theme-color" content="#ffb3cb">
+    <link rel="icon" href="images/favicon.svg">
+    <link rel="stylesheet" href="style.css">
+  </head>
 
-<header>
-  <div class="wrap">
-    <a class="logo" href="#top">Happy Chocolate</a>
-    <nav aria-label="Main">
-      <a href="#shop">Chocolate</a>
-      <a href="#order">How to order</a>
-      <a href="#faq">Questions</a>
-    </nav>
-    <button class="btn" id="openCart" type="button">Cart (<span id="count">0</span>)</button>
-  </div>
-</header>
-
-<main id="top">
-  <div class="hero">
-    <div class="wrap">
-      <div>
-        <h1>Go on, have a piece.</h1>
-        <p>Chocolate bars for gifts, for sharing, and for the drawer nobody else knows about.</p>
-        <a class="btn" href="#shop">Choose your chocolate</a>
+  <body>
+    <!-- ========== Header ========== -->
+    <header>
+      <div class="wrap">
+        <a class="logo" href="#top">Happy Chocolate</a>
+        <nav aria-label="Main">
+          <a href="#shop">Chocolate</a>
+          <a href="#order">How to order</a>
+          <a href="#faq">Questions</a>
+        </nav>
+        <button class="btn" id="openCart" type="button">Cart (<span id="count">0</span>)</button>
       </div>
-      <div class="bar" role="group" aria-label="A chocolate bar. Press a piece to snap it off.">
-        <div class="under">
-          <strong id="underText">Who ate that?</strong>
-          <button class="btn" id="newBar" type="button" hidden>Unwrap another</button>
+    </header>
+
+    <main id="top">
+      <!-- ========== Hero: headline + snappable chocolate bar ========== -->
+      <div class="hero">
+        <div class="wrap">
+          <div>
+            <h1>Go on, have a piece.</h1>
+            <p>Chocolate bars for gifts, for sharing, and for the drawer nobody else knows about.</p>
+            <a class="btn" href="#shop">Choose your chocolate</a>
+          </div>
+
+          <div class="bar" role="group" aria-label="A chocolate bar. Press a piece to snap it off.">
+            <div class="under">
+              <strong id="underText">Who ate that?</strong>
+              <button class="btn" id="newBar" type="button" hidden>Unwrap another</button>
+            </div>
+            <div class="pieces" id="pieces"></div>
+          </div>
         </div>
-        <div class="pieces" id="pieces"></div>
       </div>
-    </div>
-  </div>
 
-  <section id="shop">
-    <div class="wrap">
-      <h2>Pick your bars</h2>
-      <p class="lead">Add what you like to your cart, then send the order to us on WhatsApp.</p>
-      <div class="grid" id="grid"></div>
-      <noscript><p>Please turn on JavaScript to see our chocolate.</p></noscript>
-    </div>
-  </section>
+      <!-- ========== Shop: product cards are added by script.js ========== -->
+      <section id="shop">
+        <div class="wrap">
+          <h2>Pick your bars</h2>
+          <p class="lead">Add what you like to your cart, then send the order to us on WhatsApp.</p>
+          <div class="grid" id="grid"></div>
+          <noscript>
+            <p>Please turn on JavaScript to see our chocolate.</p>
+          </noscript>
+        </div>
+      </section>
 
-  <section class="order" id="order">
-    <div class="wrap">
-      <h2>Ordering takes one message</h2>
-      <ol>
-        <li><div><h3>Fill your cart</h3><p>Choose your bars and how many of each.</p></div></li>
-        <li><div><h3>Send it on WhatsApp</h3><p>Your order is written out for you. You only need to press send.</p></div></li>
-        <li><div><h3>We confirm with you</h3><p>We reply with stock, delivery or pickup, and how to pay.</p></div></li>
-      </ol>
-    </div>
-  </section>
+      <!-- ========== How to order ========== -->
+      <section class="order" id="order">
+        <div class="wrap">
+          <h2>Ordering takes one message</h2>
+          <ol>
+            <li>
+              <div>
+                <h3>Fill your cart</h3>
+                <p>Choose your bars and how many of each.</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h3>Send it on WhatsApp</h3>
+                <p>Your order is written out for you. You only need to press send.</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h3>We confirm with you</h3>
+                <p>We reply with stock, delivery or pickup, and how to pay.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
 
-  <section class="faq" id="faq">
-    <div class="wrap">
-      <h2>Good to know</h2>
-      <div>
-        <details open><summary>How should I store my chocolate?</summary><p>Keep it somewhere cool, dry and dark. If your room is hot, put it in an airtight container in the fridge, then let it reach room temperature before you open the container.</p></details>
-        <details><summary>Why has my chocolate turned white?</summary><p>Usually that is bloom: cocoa butter or sugar has moved to the surface after a change in temperature or moisture. It changes the look and texture, but bloomed chocolate is generally still fine to eat.</p></details>
-        <details><summary>I have an allergy. What should I do?</summary><p>Tell us on WhatsApp before you order, and always check the label. Chocolate often contains or comes into contact with milk, nuts, soy and gluten.</p></details>
-        <details><summary>Can I order for an event or as a gift?</summary><p>Message us with your date, quantity and budget, and we will tell you what we can do.</p></details>
+      <!-- ========== FAQ ========== -->
+      <section class="faq" id="faq">
+        <div class="wrap">
+          <h2>Good to know</h2>
+          <div>
+            <details open>
+              <summary>How should I store my chocolate?</summary>
+              <p>Keep it somewhere cool, dry and dark. If your room is hot, put it in an airtight container in the fridge, then let it reach room temperature before you open the container.</p>
+            </details>
+            <details>
+              <summary>Why has my chocolate turned white?</summary>
+              <p>Usually that is bloom: cocoa butter or sugar has moved to the surface after a change in temperature or moisture. It changes the look and texture, but bloomed chocolate is generally still fine to eat.</p>
+            </details>
+            <details>
+              <summary>I have an allergy. What should I do?</summary>
+              <p>Tell us on WhatsApp before you order, and always check the label. Chocolate often contains or comes into contact with milk, nuts, soy and gluten.</p>
+            </details>
+            <details>
+              <summary>Can I order for an event or as a gift?</summary>
+              <p>Message us with your date, quantity and budget, and we will tell you what we can do.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ========== Footer ========== -->
+    <footer>
+      <div class="wrap">
+        <div>
+          <div class="logo">Happy Chocolate</div>
+          <p>&copy; <span id="year">2026</span> Happy Chocolate</p>
+        </div>
+        <a class="btn" id="chat" href="#" target="_blank" rel="noopener">Chat on WhatsApp</a>
       </div>
-    </div>
-  </section>
-</main>
+    </footer>
 
-<footer>
-  <div class="wrap">
-    <div>
-      <div class="logo">Happy Chocolate</div>
-      <p>&copy; <span id="year">2026</span> Happy Chocolate</p>
-    </div>
-    <a class="btn" id="chat" href="#" target="_blank" rel="noopener">Chat on WhatsApp</a>
-  </div>
-</footer>
+    <!-- ========== Cart (pop-up dialog) ========== -->
+    <dialog id="cart" aria-labelledby="cartTitle">
+      <div class="cart">
+        <div class="cart-top">
+          <h2 id="cartTitle">Your cart</h2>
+          <button class="plain" id="closeCart" type="button">Close</button>
+        </div>
 
-<dialog id="cart" aria-labelledby="cartTitle">
-  <div class="cart">
-    <div class="cart-top"><h2 id="cartTitle">Your cart</h2><button class="plain" id="closeCart" type="button">Close</button></div>
-    <p id="empty">Nothing here yet. Add a bar and it will show up here.</p>
-    <div id="items"></div>
-    <form class="checkout" id="checkout">
-      <label>Your name<input id="name" autocomplete="name" required></label>
-      <label>Delivery or pickup<select id="method"><option>Delivery</option><option>Pickup</option></select></label>
-      <div class="total"><span>Total</span><span id="total"></span></div>
-      <p class="note">Any delivery fee is confirmed on WhatsApp.</p>
-      <button class="btn">Send order on WhatsApp</button>
-    </form>
-  </div>
-</dialog>
-<div class="sr" role="status" id="status"></div>
+        <p id="empty">Nothing here yet. Add a bar and it will show up here.</p>
+        <div id="items"></div>
 
-<script src="script.js"></script>
-</body>
+        <form class="checkout" id="checkout">
+          <label>
+            Your name
+            <input id="name" autocomplete="name" required>
+          </label>
+          <label>
+            Delivery or pickup
+            <select id="method">
+              <option>Delivery</option>
+              <option>Pickup</option>
+            </select>
+          </label>
+          <div class="total">
+            <span>Total</span>
+            <span id="total"></span>
+          </div>
+          <p class="note">Any delivery fee is confirmed on WhatsApp.</p>
+          <button class="btn">Send order on WhatsApp</button>
+        </form>
+      </div>
+    </dialog>
+
+    <!-- Screen-reader announcements -->
+    <div class="sr" role="status" id="status"></div>
+
+    <script src="script.js"></script>
+  </body>
 </html>
