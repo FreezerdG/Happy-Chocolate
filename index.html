@@ -70,14 +70,71 @@
         </div>
       </section>
 
-      <!-- ========== Shop: product cards are added by script.js ========== -->
+      <!-- ========== Shop ==========
+           To change a name, price or description, edit it here.
+           The cart reads names and prices from this list. -->
       <section id="shop">
         <div class="wrap">
           <h2 class="ruled">Pick your bars</h2>
           <p class="lead">Add what you like to your cart, then send the order to us on WhatsApp.</p>
-          <div class="grid" id="grid"></div>
+          <div class="grid" id="grid">
+            <article class="product" data-id="milk" style="--tint:#ffd9e3">
+              <div class="pic"><img src="images/milk.svg" alt="Classic Milk chocolate bar" width="800" height="800" loading="lazy"></div>
+              <div class="row">
+                <h3>Classic Milk</h3>
+                <span class="price">RM 15.00</span>
+              </div>
+              <p>Smooth, creamy milk chocolate.</p>
+              <button class="btn" type="button" data-add="milk">Add to cart</button>
+            </article>
+            <article class="product" data-id="dark" style="--tint:#d5e6f7">
+              <div class="pic"><img src="images/dark.svg" alt="Deep Dark chocolate bar" width="800" height="800" loading="lazy"></div>
+              <div class="row">
+                <h3>Deep Dark</h3>
+                <span class="price">RM 18.00</span>
+              </div>
+              <p>Dark chocolate with a bitter edge.</p>
+              <button class="btn" type="button" data-add="dark">Add to cart</button>
+            </article>
+            <article class="product" data-id="hazelnut" style="--tint:#ffe6c4">
+              <div class="pic"><img src="images/hazelnut.svg" alt="Hazelnut Crunch chocolate bar" width="800" height="800" loading="lazy"></div>
+              <div class="row">
+                <h3>Hazelnut Crunch</h3>
+                <span class="price">RM 20.00</span>
+              </div>
+              <p>Milk chocolate with roasted hazelnuts.</p>
+              <button class="btn" type="button" data-add="hazelnut">Add to cart</button>
+            </article>
+            <article class="product" data-id="seasalt" style="--tint:#cfeee8">
+              <div class="pic"><img src="images/seasalt.svg" alt="Sea Salt Caramel chocolate bar" width="800" height="800" loading="lazy"></div>
+              <div class="row">
+                <h3>Sea Salt Caramel</h3>
+                <span class="price">RM 20.00</span>
+              </div>
+              <p>Caramel, with a pinch of sea salt.</p>
+              <button class="btn" type="button" data-add="seasalt">Add to cart</button>
+            </article>
+            <article class="product" data-id="matcha" style="--tint:#e3efc6">
+              <div class="pic"><img src="images/matcha.svg" alt="Matcha White chocolate bar" width="800" height="800" loading="lazy"></div>
+              <div class="row">
+                <h3>Matcha White</h3>
+                <span class="price">RM 22.00</span>
+              </div>
+              <p>White chocolate blended with matcha.</p>
+              <button class="btn" type="button" data-add="matcha">Add to cart</button>
+            </article>
+            <article class="product" data-id="strawberry" style="--tint:#f0dcf5">
+              <div class="pic"><img src="images/strawberry.svg" alt="Strawberry White chocolate bar" width="800" height="800" loading="lazy"></div>
+              <div class="row">
+                <h3>Strawberry White</h3>
+                <span class="price">RM 22.00</span>
+              </div>
+              <p>White chocolate with strawberry.</p>
+              <button class="btn" type="button" data-add="strawberry">Add to cart</button>
+            </article>
+          </div>
           <noscript>
-            <p>Please turn on JavaScript to see our chocolate.</p>
+            <p>Please turn on JavaScript to use the cart.</p>
           </noscript>
         </div>
       </section>

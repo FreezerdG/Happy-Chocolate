@@ -7,17 +7,7 @@ const SHOP = {
   currency: "RM"
 };
 
-// To use a real photo, put it in the images folder and
-// change image, for example: image: "images/milk.jpg"
-// id must be different for every product.
-const PRODUCTS = [
-  { id:"milk",      name:"Classic Milk",      price:15, text:"Smooth, creamy milk chocolate.",          color:"#e2394f", tint:"#ffd9e3", image:"images/milk.svg" },
-  { id:"dark",      name:"Deep Dark",         price:18, text:"Dark chocolate with a bitter edge.",      color:"#1f4f8f", tint:"#d5e6f7", image:"images/dark.svg", choc:"#351a12" },
-  { id:"hazelnut",  name:"Hazelnut Crunch",   price:20, text:"Milk chocolate with roasted hazelnuts.",  color:"#f08a24", tint:"#ffe6c4", image:"images/hazelnut.svg" },
-  { id:"seasalt",   name:"Sea Salt Caramel",  price:20, text:"Caramel, with a pinch of sea salt.",      color:"#13877f", tint:"#cfeee8", image:"images/seasalt.svg" },
-  { id:"matcha",    name:"Matcha White",      price:22, text:"White chocolate blended with matcha.",    color:"#4f7a26", tint:"#e3efc6", image:"images/matcha.svg", choc:"#a3b565" },
-  { id:"strawberry",name:"Strawberry White",  price:22, text:"White chocolate with strawberry.",        color:"#8d3fa0", tint:"#f0dcf5", image:"images/strawberry.svg", choc:"#ee9db0" }
-];
+// To change a chocolate's name, price or description, edit it in index.html.
 /* ================= END OF EDITING PART ================= */
 
 const $ = id => document.getElementById(id);
@@ -47,31 +37,12 @@ $("newBar").onclick = () => {
   $("underText").textContent = "Who ate that?"; $("newBar").hidden = true;
 };
 
-/* Products */
-function drawBar(p) {
-  const c = p.choc || "#6b3322";
-  let sq = "";
-  for (let y = 0; y < 2; y++) for (let x = 0; x < 3; x++)
-    sq += `<rect x="${46 + x * 37}" y="${16 + y * 37}" width="33" height="33" rx="4" fill="#fff" opacity=".14"/>`;
-  return `<svg viewBox="0 0 200 260" aria-hidden="true"><rect x="42" y="12" width="115" height="130" rx="7" fill="${c}"/>${sq}
-  <path d="M36 98l11-9 11 9 11-9 11 9 11-9 11 9 11-9 11 9 11-9 11 9 11-9 7 6v20H36z" fill="#e9e4e2"/>
-  <path d="M36 108h128v134a8 8 0 0 1-8 8H44a8 8 0 0 1-8-8z" fill="${p.color}"/>
-  <circle cx="100" cy="178" r="38" fill="#fff"/><circle cx="87" cy="168" r="5" fill="${p.color}"/><circle cx="113" cy="168" r="5" fill="${p.color}"/>
-  <path d="M80 183a20 20 0 0 0 40 0" fill="none" stroke="${p.color}" stroke-width="7" stroke-linecap="round"/></svg>`;
-}
-PRODUCTS.forEach(p => {
-  const el = document.createElement("article");
-  el.className = "product"; el.style.setProperty("--tint", p.tint);
-  el.innerHTML = `<div class="pic">${p.image ? `<img src="${p.image}" alt="${p.name}" loading="lazy">` : drawBar(p)}</div>
-    <div class="row"><h3>${p.name}</h3><span>${money(p.price)}</span></div><p>${p.text}</p>
-    <button class="btn" type="button" aria-label="Add ${p.name} to cart">Add to cart</button>`;
-  const b = el.querySelector("button"); let t;
-  b.onclick = () => {
-    change(p.id, 1); $("status").textContent = p.name + " added to cart";
-    b.textContent = "Added"; clearTimeout(t); t = setTimeout(() => b.textContent = "Add to cart", 1200);
-  };
-  $("grid").append(el);
-});
+/* Products: read from the cards in index.html, so each price lives in one place */
+const PRODUCTS = [...document.querySelectorAll(".product")].map(el => ({
+  id: el.dataset.id,
+  name: el.querySelector("h3").textContent.trim(),
+  price: Number(el.querySelector(".price").textContent.replace(/[^\d.]/g, ""))
+}));
 
 /* Cart */
 const cart = {};
@@ -111,7 +82,7 @@ $("checkout").onsubmit = e => {
     "Total: " + money(sumAll()), "Name: " + $("name").value.trim(), $("method").value].join("\n");
   window.open(wa(text), "_blank", "noopener");
 };
-/* "Add to cart" buttons outside the product grid (e.g. the featured bar) */
+/* Every "Add to cart" button, on the product cards and the featured bar */
 document.querySelectorAll("[data-add]").forEach(b => {
   const p = PRODUCTS.find(x => x.id === b.dataset.add); if (!p) return;
   let t;
